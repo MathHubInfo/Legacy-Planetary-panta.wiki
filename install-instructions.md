@@ -3,7 +3,7 @@ first make sure that all Prerequisites are installed
 for that you need to install the following:
 ```shell
 sudo apt-get update
-sudo apt-get install apache2 mysql-server php-mysql php libapache2-mod-php php-mcrypt
+sudo apt-get install apache2 mysql-server php5-mysql php5 libapache2-mod-php5 php5-mcrypt php5-gd
 ```
 
 
@@ -34,4 +34,17 @@ to create the drupal sql user and add privileges do
 ```sql
 CREATE USER 'dp_user'@'localhost' IDENTIFIED BY 'password';
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, CREATE TEMPORARY TABLES ON databasename.* TO 'username'@'localhost';
+```
+
+
+Now you want to access your server via `http://localhost/` and follow the instructions.  
+You will probably have to create the settings file and add write permission to the directory.  
+```shell
+cd {drupalpath}
+sudo cp sites/default/default.settings.php sites/default/settings.php
+sudo chmod -R -v agu+w sites/default/
+```
+After the installation make sure to remove write permission from the settings file via
+```shell
+sudo chmod -v agu-w sites/default/settings.php
 ```
