@@ -15,12 +15,11 @@ This start an interactive command-line that will secure your sql server.
 Then you should edit `/etc/apache2/mods-enabled/dir.conf` and move the "index.php" to the front, directly after "DirectoryIndex". This way apache will prefer php over other files. Don't forget to restart apache via `sudo service apache2 restart`.  
 
 #Drupal
-First you need to install "drush". This is done by
+First you need to install "drush" as this will help for keeping drupal up to date. This is done by
 ```
 sudo apt-get install drush
 ```
-To download and install drupal, execute `sudo drush dl drupal-7` in the apaches web directory (e.g. `/var/www/html`).  
-```
+
 ### database
 next you want to login to the database via
 ```shell
@@ -36,8 +35,18 @@ CREATE USER 'dp_user'@'localhost' IDENTIFIED BY 'password';
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, CREATE TEMPORARY TABLES ON databasename.* TO 'username'@'localhost';
 ```
 
+Now you need to clone the panta github into apache's web directory (`/var/www/html`).
+```shell
+sudo git clone https://github.com/KWARC/planetary_panta.git
+```
+
+To select the panta directory as apaches root dir, edit the file `{apchedir}/sites-available/000-default.conf`  
+and change the "DocumentRoot" to the right directory (eg. `/var/www/html/planetary_panta`).  
+Then restart apache via `sudo service apache2 restart`.  
+
 
 Now you want to access your server via `http://localhost/` and follow the instructions.  
+Make sure to choose the "Panta Rhei profile" in the installation.  
 You will probably have to create the settings file and add write permission to the directory.  
 ```shell
 cd {drupalpath}
