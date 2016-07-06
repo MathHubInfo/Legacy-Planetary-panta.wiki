@@ -57,3 +57,10 @@ After the installation make sure to remove write permission from the settings fi
 ```shell
 sudo chmod -v agu-w sites/default/settings.php
 ```
+
+### Helpful commands
+use `--type=module` or `-type=theme` to see all enabled things
+```shell
+cd {drupal-dir}
+sudo drush pm-list --type=module --status=enabled
+```
